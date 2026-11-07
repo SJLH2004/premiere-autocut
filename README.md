@@ -116,6 +116,22 @@ python scripts/pr_build_timeline.py --export        # 搭完自动导出
 | `--no-stack` | 入出点未知的镜头只铺一段（默认分层堆 3 个候选） |
 | `--export` | 搭完直接导出 |
 
+### 检查 / 重置 Motion 参数
+
+画面整体偏移、缩放不对时先 dump 再动手，别盲改：
+
+```bash
+python scripts/pr_probe_motion.py                         # 只读：列出每个片段的 Motion 真实值
+python scripts/pr_reset_motion.py                         # 预览：要改哪些片段、改成什么
+python scripts/pr_reset_motion.py --apply                 # 真正写入（居中 + 100% + 0°）
+python scripts/pr_reset_motion.py --apply --filter 已关联  # 只改名字含该子串的片段
+python scripts/pr_reset_motion.py --apply --center 2048 1152
+```
+
+中心点默认取**序列宽高的一半**（不再写死分辨率），可用 `--center X Y` 覆盖；
+默认 dry-run，必须显式 `--apply` 才写入。这两个脚本需要 PR 正在运行，
+CI 只做语法检查，不做运行验证。
+
 ### 入出点未知的镜头怎么处理
 
 不赌一段。在素材上取 3 个候选起点（开头 / 中段 / 靠尾），
