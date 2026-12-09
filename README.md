@@ -1,5 +1,7 @@
 # premiere-autocut
 
+![CI coverage](https://img.shields.io/badge/CI-Linux%20%2B%20Windows-informational)
+
 **用 Python 实时驱动 Premiere Pro 搭时间线** —— 把分镜执行表变成真实工程。
 
 给一批素材与一张分镜表，脚本会：导入素材 → 挂代理 → 建序列 → 按时间码铺镜头
