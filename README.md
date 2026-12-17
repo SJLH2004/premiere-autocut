@@ -4,6 +4,12 @@
 
 **用 Python 实时驱动 Premiere Pro 搭时间线** —— 把分镜执行表变成真实工程。
 
+### English overview
+
+Drive Adobe Premiere Pro from Python in real time: import footage, attach proxies, create
+sequences, lay clips by timecode (with source in/out points), save the project and optionally
+export. Includes a self-built CEP bridge, proxy workflow and Motion inspect/reset tools.
+
 给一批素材与一张分镜表，脚本会：导入素材 → 挂代理 → 建序列 → 按时间码铺镜头
 （含源内入出点）→ 保存工程 → 可选导出。
 
